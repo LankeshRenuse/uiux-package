@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>design-kit — Directions Preview: team leave dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=Spectral:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700&family=Schibsted+Grotesk:wght@400;500;600;700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 32px 16px;
+      line-height: 1.5;
+    }
+    header.main-header {
+      max-width: 1300px;
+      margin: 0 auto 32px auto;
+      text-align: center;
+    }
+    h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; color: #ffffff; }
+    p.subtitle { color: #94a3b8; font-size: 16px; }
+    
+    .directions-grid {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+      gap: 24px;
+    }
+    .direction-card {
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 24px;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .dir-badge {
+      display: inline-block;
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background: var(--accent);
+      color: var(--accent-text);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .dir-tagline { color: var(--muted); font-size: 14px; margin-top: 4px; }
+    .dir-meta {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px;
+      border-radius: var(--radius);
+      display: grid;
+      gap: 4px;
+    }
+    .preview-stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .sample-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sample-badge {
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--accent);
+      color: var(--accent-text);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .sample-badge--success {
+      background: #10b981;
+      color: #ffffff;
+    }
+    .sample-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .sample-stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+    }
+    .sample-stat-lbl { font-size: 11px; color: var(--muted); }
+    .sample-stat-val { font-size: 20px; font-weight: 700; color: var(--text); }
+    .sample-stat-d { font-size: 11px; color: #10b981; font-weight: 600; }
+    .sample-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px;
+    }
+    .sample-btn {
+      flex: 1;
+      min-height: 38px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid transparent;
+    }
+    .sample-btn--primary {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+    .sample-btn--secondary {
+      background: var(--bg);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .pick-action {
+      margin-top: auto;
+      text-align: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .pick-action code {
+      background: #1e293b;
+      color: #38bdf8;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <header class="main-header">
+    <h1>design-kit · Choose Your Direction</h1>
+    <p class="subtitle">Brief: "team leave dashboard" · Type: dashboard</p>
+  </header>
+  <main class="directions-grid">
+    
+      <section class="direction-card" id="dir-1" style="--accent: oklch(0.52 0.13 193); --accent-text: oklch(0.98 0.005 193); --bg: oklch(0.98 0.005 193); --surface: oklch(0.99 0.003 193); --text: oklch(0.18 0.015 193); --border: oklch(0.88 0.015 193); --muted: oklch(0.52 0.02 193); --radius: 2px;">
+        <header class="dir-header">
+          <span class="dir-badge">Direction 1</span>
+          <h2 style="font-family: 'JetBrains Mono', serif; font-weight: 700;">Muted Grid</h2>
+          <p class="dir-tagline">Restraint does the talking.</p>
+        </header>
+
+        <div class="dir-meta">
+          <div><strong>Fonts:</strong> JetBrains Mono / Instrument Sans</div>
+          <div><strong>Strategy:</strong> restrained (hue 193°) · <strong>Theme:</strong> both · <strong>Register:</strong> product</div>
+          <div style="display:flex;gap:6px;margin-top:6px"><span title="--bg: oklch(0.98 0.005 193)" style="display:inline-block;width:28px;height:28px;border-radius:4px;border:1px solid rgba(255,255,255,.25);background:oklch(0.98 0.005 193)"></span><span title="--surface: oklch(0.99 0.003 193)" style="display:inline-block;width:28px;height:28px;border-radius:4px;border:1px solid rgba(255,255,255,.25);background:oklch(0.99 0.003 193)"></span><span title="--text: oklch(0.18 0.015 193)" style="display:inline-block;width:28px;height:28px;border-radius:4px;border:1px solid rgba(255,255,255,.25);background:oklch(0.18 0.015 193)"></span><span title="--accent: oklch(0.52 0.13 193)" style="display:inline-block;width:28px;height:28px;border-radius:4px;border:1px solid rgba(255,255,255,.25);background:oklch(0.52 0.13 193)"></span><span title="--accent-subtle: oklch(0.93 0.04 193)" style="display:inline-block;width:28px;height:28px;border-radius:4px;border:1px solid rgba(255,255,255,.25);background:oklch(0.93 0.04 193)"></span></div>
+          <div><strong>Shape:</strong> sharp · <strong>Density:</strong> compact</div>
+          <div><strong>Icons:</strong> tabler · <strong>Layout:</strong> ruled-editorial</div>
+        </div>
+
+        <div class="preview-stage" style="font-family: 'Instrument Sans', sans-serif;">
+          <!-- Sample UI -->
+          <div class="sample-topbar">
+            <strong>Muted Grid App</strong>
+            <span class="sample-badge">Live</span>
+          </div>
+
+          <div class="sample-stats">
+            <div class="sample-stat-box">
+              <span class="sample-stat-lbl">Active Users</span>
+              <span class="sample-stat-val">1,428</span>
+              <span class="sample-stat-d">+12%</span>
+            </div>
+            <div class="sample-stat-box">
+              <span class="sample-stat-lbl">Total Leaves</span>
+              <span class="sample-stat-val">34</span>
+              <span class="sample-stat-d">-2</span>
+            </div>
+          </div>
+
+          <div class="sample-card">
+            <div style="font-weight:600; margin-bottom:8px;">Recent Request</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted)">
+              <span>Alex Morgan · Annual Leave</span>
+              <span class="sample-badge sample-badge--success">Approved</span>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; margin-top:12px;">
+            <button class="sample-btn sample-btn--primary">Primary Action</button>
+            <button class="sample-btn sample-btn--secondary">Details</button>
+          </div>
+        </div>
+
+        <div class="pick-action">
+          <code>npx design-kit pick 1</code>
+        </div>
+      </section>
+      
+
+      <section class="direction-card" id="dir-2" style="--accent: oklch(0.5 0.2 313); --accent-text: oklch(0.98 0.005 313); --bg: oklch(0.98 0.005 313); --surface: oklch(0.99 0.003 313); --text: oklch(0.18 0.015 313); --border: oklch(0.88 0.015 313); --muted: oklch(0.52 0.02 313); --radius: 12px;">
+        <header class="dir-header">
+          <span class="dir-badge">Direction 2</span>
+          <h2 style="font-family: 'Spectral', serif; font-weight: 700;">Vivid Bloom</h2>
+          <p class="dir-tagline">Saturated with purpose.</p>
+        </header>
+
+        <div class="dir-meta">
+          <div><strong>Fonts:</strong> Spectral / Public Sans</div>
+          <div><strong>Strategy:</strong> committed (hue 313°) · <strong>Theme:</strong> both · <strong>Register:</strong> product</div>
+          <div style="display:flex;gap:6px;margin-top:6px"><span title="--bg: oklch(0.98 0.005 313)" style="display:inline-block;width:28px;height:28px;border-radius:4px;border:1px solid rgba(255,255,255,.25);background:oklch(0.98 0.005 313)"></span><span title="--surface: oklch(0.99 0.003 313)" style="display:inline-block;width:28px;height:28px;border-radius:4px;border:1px solid rgba(255,255,255,.25);background:oklch(0.99 0.003 313)"></span><span title="--text: oklch(0.18 0.015 313)" style="display:inline-block;width:28px;height:28px;border-radius:4px;border:1px solid rgba(255,255,255,.25);background:oklch(0.18 0.015 313)"></span><span title="--accent: oklch(0.5 0.2 313)" style="display:inline-block;width:28px;height:28px;border-radius:4px;border:1px solid rgba(255,255,255,.25);background:oklch(0.5 0.2 313)"></span><span title="--accent-subtle: oklch(0.9 0.08 313)" style="display:inline-block;width:28px;height:28px;border-radius:4px;border:1px solid rgba(255,255,255,.25);background:oklch(0.9 0.08 313)"></span></div>
+          <div><strong>Shape:</strong> soft · <strong>Density:</strong> airy</div>
+          <div><strong>Icons:</strong> phosphor · <strong>Layout:</strong> oversized-numerals</div>
+        </div>
+
+        <div class="preview-stage" style="font-family: 'Public Sans', sans-serif;">
+          <!-- Sample UI -->
+          <div class="sample-topbar">
+            <strong>Vivid Bloom App</strong>
+            <span class="sample-badge">Live</span>
+          </div>
+
+          <div class="sample-stats">
+            <div class="sample-stat-box">
+              <span class="sample-stat-lbl">Active Users</span>
+              <span class="sample-stat-val">1,428</span>
+              <span class="sample-stat-d">+12%</span>
+            </div>
+            <div class="sample-stat-box">
+              <span class="sample-stat-lbl">Total Leaves</span>
+              <span class="sample-stat-val">34</span>
+              <span class="sample-stat-d">-2</span>
+            </div>
+          </div>
+
+          <div class="sample-card">
+            <div style="font-weight:600; margin-bottom:8px;">Recent Request</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted)">
+              <span>Alex Morgan · Annual Leave</span>
+              <span class="sample-badge sample-badge--success">Approved</span>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; margin-top:12px;">
+            <button class="sample-btn sample-btn--primary">Primary Action</button>
+            <button class="sample-btn sample-btn--secondary">Details</button>
+          </div>
+        </div>
+
+        <div class="pick-action">
+          <code>npx design-kit pick 2</code>
+        </div>
+      </section>
+      
+
+      <section class="direction-card" id="dir-3" style="--accent: oklch(0.52 0.16 73); --accent-text: oklch(0.98 0.005 73); --bg: oklch(0.98 0.005 73); --surface: oklch(0.99 0.003 73); --text: oklch(0.18 0.015 73); --border: oklch(0.88 0.015 73); --muted: oklch(0.52 0.02 73); --radius: 6px;">
+        <header class="dir-header">
+          <span class="dir-badge">Direction 3</span>
+          <h2 style="font-family: 'Schibsted Grotesk', serif; font-weight: 700;">Spectrum Axis</h2>
+          <p class="dir-tagline">Three named colors, each with a job.</p>
+        </header>
+
+        <div class="dir-meta">
+          <div><strong>Fonts:</strong> Schibsted Grotesk / Archivo</div>
+          <div><strong>Strategy:</strong> full (hue 73°) · <strong>Theme:</strong> both · <strong>Register:</strong> product</div>
+          <div style="display:flex;gap:6px;margin-top:6px"><span title="--bg: oklch(0.98 0.005 73)" style="display:inline-block;width:28px;height:28px;border-radius:4px;border:1px solid rgba(255,255,255,.25);background:oklch(0.98 0.005 73)"></span><span title="--surface: oklch(0.99 0.003 73)" style="display:inline-block;width:28px;height:28px;border-radius:4px;border:1px solid rgba(255,255,255,.25);background:oklch(0.99 0.003 73)"></span><span title="--text: oklch(0.18 0.015 73)" style="display:inline-block;width:28px;height:28px;border-radius:4px;border:1px solid rgba(255,255,255,.25);background:oklch(0.18 0.015 73)"></span><span title="--accent: oklch(0.52 0.16 73)" style="display:inline-block;width:28px;height:28px;border-radius:4px;border:1px solid rgba(255,255,255,.25);background:oklch(0.52 0.16 73)"></span><span title="--accent-2: oklch(0.52 0.14 193)" style="display:inline-block;width:28px;height:28px;border-radius:4px;border:1px solid rgba(255,255,255,.25);background:oklch(0.52 0.14 193)"></span><span title="--accent-3: oklch(0.52 0.14 313)" style="display:inline-block;width:28px;height:28px;border-radius:4px;border:1px solid rgba(255,255,255,.25);background:oklch(0.52 0.14 313)"></span><span title="--accent-subtle: oklch(0.93 0.04 73)" style="display:inline-block;width:28px;height:28px;border-radius:4px;border:1px solid rgba(255,255,255,.25);background:oklch(0.93 0.04 73)"></span></div>
+          <div><strong>Shape:</strong> mixed · <strong>Density:</strong> comfortable</div>
+          <div><strong>Icons:</strong> phosphor · <strong>Layout:</strong> asymmetric-header</div>
+        </div>
+
+        <div class="preview-stage" style="font-family: 'Archivo', sans-serif;">
+          <!-- Sample UI -->
+          <div class="sample-topbar">
+            <strong>Spectrum Axis App</strong>
+            <span class="sample-badge">Live</span>
+          </div>
+
+          <div class="sample-stats">
+            <div class="sample-stat-box">
+              <span class="sample-stat-lbl">Active Users</span>
+              <span class="sample-stat-val">1,428</span>
+              <span class="sample-stat-d">+12%</span>
+            </div>
+            <div class="sample-stat-box">
+              <span class="sample-stat-lbl">Total Leaves</span>
+              <span class="sample-stat-val">34</span>
+              <span class="sample-stat-d">-2</span>
+            </div>
+          </div>
+
+          <div class="sample-card">
+            <div style="font-weight:600; margin-bottom:8px;">Recent Request</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted)">
+              <span>Alex Morgan · Annual Leave</span>
+              <span class="sample-badge sample-badge--success">Approved</span>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; margin-top:12px;">
+            <button class="sample-btn sample-btn--primary">Primary Action</button>
+            <button class="sample-btn sample-btn--secondary">Details</button>
+          </div>
+        </div>
+
+        <div class="pick-action">
+          <code>npx design-kit pick 3</code>
+        </div>
+      </section>
+      
+  </main>
+</body>
+</html>
